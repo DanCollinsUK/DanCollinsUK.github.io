@@ -92,15 +92,15 @@ CASES = [
         title="Redesigning the NHS App's navigation, then improving it again",
         lede="The NHS App had added lots of new services, and people were struggling to find them. We redesigned the navigation in 2023, against a ministerial deadline. Then we kept measuring, went back to users, and redesigned the structure itself in 2026.",
         card_num="+12.4%", card_lab="satisfaction", card_sum="Two redesigns, three years apart: launch, measure, learn, improve.",
-        kpis=[("+12.4%", "satisfaction after the 2023 redesign"), ("−32%", "abandonment across six GP journeys, 2023"), ("12", "rounds of research behind the 2026 redesign")],
+        kpis=[("+12.4%", "satisfaction after the 2023 redesign"), ("−32%", "abandonment across six GP journeys, 2023"), ("29% → 74%", "success finding appointment notes in testing, 2026")],
         glance=[("Organisation", "NHS England"), ("Product", "NHS App, 39.8m registered users"), ("My role", "Senior Product Manager, leading the product team"),
                 ("Worked with", "Delivery, design and technology leads, our release manager, and the Product & Platforms leadership team"),
                 ("Methods", "Card sorting, tree testing, usability and accessibility testing, analytics, MVP scenario planning, phased app store roll-out")],
         ledger='Abandonment down 32%, satisfaction up 12.4%',
         outcome=dict(target='Take effort out of finding services, so more people complete their journeys.',
-                     measure='Satisfaction, and abandonment across six GP journeys, before and after the 2023 launch.',
-                     result='Satisfaction up 12.4% and abandonment down 32% after the 2023 redesign.',
-                     note='This is a before-and-after comparison, not a controlled test. The 2026 redesign built on it, with 12 rounds of research.',
+                     measure='Satisfaction, and abandonment across six GP journeys, before and after the 2023 launch. For 2026, user testing of the old and new navigation.',
+                     result='Satisfaction up 12.4% and abandonment down 32% after the 2023 redesign. In 2026 testing, success finding appointment notes rose from 29% to 74%.',
+                     note='The 2023 results are a before-and-after comparison, not a controlled test. The 2026 tests were small, and one task got harder.',
                      kind='Before and after', short='More people finish the GP journeys they start'),
         sources=[('NHS App release notes, December 2023', 'https://www.nhs.uk/nhs-services/online-services/nhs-app/nhs-app-help-and-support/nhs-app-release-notes/', 'The web redesign is listed on 12 December and the app redesign on 15 December 2023.'), ('NHS App release notes, March to June 2026', 'https://www.nhs.uk/nhs-app/nhs-app-help-and-support/nhs-app-technical-information/nhs-app-release-notes/', 'The new home screen, Profile and menu bar on 19 March 2026, then improvements to appointment notes in April and June.'), ('NHS App statistics, November 2026', 'https://digital.nhs.uk/data-and-information/publications/statistical/nhs-app-statistics/november-2026', 'The scale the navigation serves today: 95.3 million logins in a month, 53% more than a year earlier.')],
         sections=[
@@ -119,7 +119,11 @@ CASES = [
                                     "Leadership agreed to take the November date to the minister. The October staff release showed real progress and bought us time to test properly.")
                               + bars([("Abandonment before the redesign", "baseline", 100, True), ("Abandonment after", "32% lower", 68, False)],
                                      "Drop-off across six GP journeys after the redesign.")),
-            ("2026: going back to the structure", "<p>We didn't treat the 2023 launch as the finish line. We kept measuring, and used what we learned to look again at how the whole app was organised, not just its menus.</p>"
+            ("After launch: what we learned", "<p>We tracked surveys, app store reviews and social media from the first release to full roll-out. More people found the app easy to use than difficult, but the feedback also showed us what we hadn't solved.</p>"
+                + ul("<b>Checking a prescription had become harder.</b> Requesting a repeat prescription and checking its status sat in separate places, and people expected them together.",
+                     "<b>Change is hard, even when it helps.</b> People who knew the old layout wanted warning before it moved, especially those who find unplanned change difficult.",
+                     "<b>The menu bar didn't fit every phone.</b> On some smaller iPhones, the Messages button was cut off.")),
+            ("2026: going back to the structure", "<p>In 2026 we looked again at how the whole app was organised, not just its menus.</p>"
                 + facts([("12", "rounds of mixed-methods research"), ("60+", "services sorted by users into groups that made sense to them"), ("12", "core journeys tested, old navigation against new")],
                         "The research programme I helped design with our lead researcher.")
                 + "<p>The clearest insight was that people see the app as a way to get care, not as a set of categories. Familiar tasks like prescriptions and appointments worked much better than broad labels.</p>"
@@ -130,6 +134,13 @@ CASES = [
                                           ("After launch", "Appointment notes made easier to find, then easier to read", False)],
                                          "The new structure launched in March 2026, with improvements in April and June.")
                 + '<p>Splitting up the health record was a project of its own. <a href="nhs-app-health-record.html">Read how we did it safely</a>.</p>'),
+            ("2026: what improved, and what didn't", bars([("Finding appointment notes: old navigation", "29%", 29, True), ("New navigation", "74%", 74, False)],
+                                                          "Success rate in user testing.")
+                + bars([("First click right for test results: old navigation", "15 of 30", 50, True), ("New navigation", "29 of 30", 29 / 30 * 100, False)],
+                       "Unmoderated testing with 30 people.")
+                + bars([("Finding a hospital referral appointment: old navigation", "28 of 30", 28 / 30 * 100, True), ("New navigation", "13 of 30", 13 / 30 * 100, False)],
+                       "The same 30-person test. This task got harder.")
+                + "<p>Appointment notes and test results became much easier to find. But fewer than half could find a hospital referral appointment, so the new structure didn't work for everything.</p>"),
             ("What it shows", quote("A deadline is a constraint, not a reason to ship the wrong thing. Giving leaders real options, with honest confidence levels, made the user-centred plan the easy one to back. And launch is where the learning starts, so plan for the version after it.")),
         ]),
     dict(
