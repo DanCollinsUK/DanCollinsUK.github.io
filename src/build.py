@@ -102,7 +102,7 @@ CASES = [
                      result='Satisfaction up 12.4% and abandonment down 32% after the 2023 redesign. In 2026 testing, success finding appointment notes rose from 29% to 74%.',
                      note='The 2023 results are a before-and-after comparison, not a controlled test. The 2026 tests were small, and one task got harder.',
                      kind='Before and after', short='More people finish the GP journeys they start'),
-        sources=[('NHS App release notes, December 2023', 'https://www.nhs.uk/nhs-services/online-services/nhs-app/nhs-app-help-and-support/nhs-app-release-notes/', 'The web redesign is listed on 12 December and the app redesign on 15 December 2023.'), ('NHS App release notes, March to June 2026', 'https://www.nhs.uk/nhs-app/nhs-app-help-and-support/nhs-app-technical-information/nhs-app-release-notes/', 'The new home screen, Profile and menu bar on 19 March 2026, then improvements to appointment notes in April and June.'), ('NHS App statistics, November 2026', 'https://digital.nhs.uk/data-and-information/publications/statistical/nhs-app-statistics/november-2026', 'The scale the navigation serves today: 95.3 million logins in a month, 53% more than a year earlier.')],
+        sources=[('NHS App release notes, December 2023', 'https://www.nhs.uk/nhs-services/online-services/nhs-app/nhs-app-help-and-support/nhs-app-release-notes/', 'The web redesign is listed on 12 December and the app redesign on 15 December 2023.'), ('NHS App Ambassadors newsletter, January 2024', 'https://content.govdelivery.com/accounts/UKNHSDIG/bulletins/3864e58', 'Confirms the new design had reached all users.'), ('NHS App release notes, March to June 2026', 'https://www.nhs.uk/nhs-app/nhs-app-help-and-support/nhs-app-technical-information/nhs-app-release-notes/', 'The new home screen, Profile and menu bar on 19 March 2026, then improvements to appointment notes in April and June.'), ('NHS App statistics, November 2026', 'https://digital.nhs.uk/data-and-information/publications/statistical/nhs-app-statistics/november-2026', 'The scale the navigation serves today: 95.3 million logins in a month, 53% more than a year earlier.')],
         sections=[
             ("2023: the problem", "<p>Since the last redesign, lots of new services had been added to the app. Research and analytics showed people were finding it harder to locate what they needed, especially anything outside the core services. Our target outcome was to take effort out of finding those services, so more people completed their journeys.</p>"
                               "<p>We were changing the global navigation, so almost every page was affected. There was a ministerial commitment to deliver by October 2023, but our forecast for the MVP that offered most value to users was late November or early December.</p>"),
@@ -114,7 +114,7 @@ CASES = [
                               "I talked the recommendation through with key members of the leadership team one by one, before it went to the whole group.")),
             ("2023: what happened", steps([("Plan", "Ministerial commitment: October 2023", False),
                                      ("October", "Released to NHS staff, including our leadership team, for internal testing", False),
-                                     ("Nov to Dec", "Staggered public roll-out through the app stores", False),
+                                     ("Dec to Jan", "Staggered public roll-out through the app stores", False),
                                      ("Result", "Satisfaction up 12.4%, drop-off down 32%", False)],
                                     "Leadership agreed to take the November date to the minister. The October staff release showed real progress and bought us time to test properly.")
                               + bars([("Abandonment before the redesign", "baseline", 100, True), ("Abandonment after", "32% lower", 68, False)],
@@ -122,7 +122,7 @@ CASES = [
             ("After launch: what we learned", "<p>We tracked surveys, app store reviews and social media from the first release to full roll-out. More people found the app easy to use than difficult, but the feedback also showed us what we hadn't solved.</p>"
                 + ul("<b>Checking a prescription had become harder.</b> Requesting a repeat prescription and checking its status sat in separate places, and people expected them together.",
                      "<b>Change is hard, even when it helps.</b> People who knew the old layout wanted warning before it moved, especially those who find unplanned change difficult.",
-                     "<b>The menu bar didn't fit every phone.</b> On some smaller iPhones, the Messages button was cut off.")),
+                     "<b>The menu bar didn't fit every phone.</b> On smaller phones, usually with larger text turned on, the Messages button was cut off.")),
             ("2026: going back to the structure", "<p>In 2026 we looked again at how the whole app was organised, not just its menus.</p>"
                 + facts([("12", "rounds of mixed-methods research"), ("60+", "services sorted by users into groups that made sense to them"), ("12", "core journeys tested, old navigation against new")],
                         "The research programme I helped design with our lead researcher.")
