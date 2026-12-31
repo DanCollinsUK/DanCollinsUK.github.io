@@ -138,7 +138,7 @@ CASES = [
         title="Splitting up the GP health record, safely and without slowing it down",
         lede="As part of the redesign, we split the GP health record into seven separate sections. That raised two hard problems: a clinical safety rule that could have added a warning screen to every section, and a legacy GP system that sent all the data in one slow call.",
         card_num="4 of 7", card_lab="sections need a warning, not all 7", card_sum="Clinical safety, information governance and a legacy API, balanced against a better experience.",
-        kpis=[("4 of 7", "sections show a warning screen, not all 7"), ("2–3s", "legacy load moved into login, where users didn't notice it"), ("2026", "the supplier now plans a modular API")],
+        kpis=[("4 of 7", "sections show a warning screen, not all 7"), ("2–3s", "legacy load moved into login, where users didn't notice it"), ("7", "sections people can go straight to")],
         glance=[("Organisation", "NHS England"), ("Product", "NHS App GP health record"), ("My role", "Senior Product Manager"),
                 ("Worked with", "Clinical safety, information governance, technical architecture, performance analysts, data engineers, user research, design, content design and the GP IT supplier"),
                 ("Methods", "Cross-functional workshops, incident data, rapid prototyping, technical spike, performance testing, Splunk dashboards")],
@@ -165,7 +165,7 @@ CASES = [
                      "I set up before-and-after measures, with Splunk dashboards built by performance analysts and data engineers, and negotiated a high-fidelity test environment from the supplier.")
                 + flow("2–3s", "wait when opening the record", "Instant", "sections open with data already loaded at login", "Moving one legacy call earlier in the journey.")),
             ("What happened", "<p>We agreed to show the warning only on the four most sensitive sections, which cut out repeated warnings while keeping people aware of the risks. Users didn't notice any extra delay at login, and the health record sections loaded much faster because the data was already there. We did it within our original timeframe.</p>"
-                              "<p>Our findings also helped make the case for fixing the root cause. The supplier has committed to splitting its API into smaller endpoints, with work planned for 2026.</p>"),
+                              "<p>Our findings also helped make the case for fixing the root cause. The supplier committed to splitting its API into smaller endpoints, but that work didn't happen in 2026 as planned. Our fix didn't depend on it.</p>"),
             ("What it shows", quote("Clinical safety and a good experience weren't really in conflict. Once we understood why the warning existed, we could put it where it did its job.")),
         ]),
     dict(
@@ -497,7 +497,8 @@ EXPERIENCE = [
     ("2017 to 2018", "Digital Product Owner, Volkswagen UK", "Launched the car configurator on web and iOS across London and Wolfsburg."),
     ("2013 to 2016", "Digital Account Director, Frog (formerly Rufus Leonard)", "Stagecoach, The AA, London Business School, Lloyds Bank."),
     ("2010 to 2013", "Account Director, Tribal Worldwide", "Volkswagen UK: responsive platform, configurator and retailer iOS apps."),
-    ("2004 to 2010", "Digitas (formerly Kitcatt Nohr), Eclipse Marketing, dunnhumby", "Integrated and CRM campaigns for Virgin Holidays, Lexus, WWF, Kia and Tesco Clubcard."),
+    ("2004 to 2010", "Digitas (formerly Kitcatt Nohr), Eclipse Marketing", "Integrated and CRM campaigns for Virgin Holidays, Lexus, WWF and Kia."),
+    ("2003", "dunnhumby", "CRM campaigns for Tesco Clubcard."),
 ]
 CERTS = ["PM for AI & Data Science, Udemy, 2026", "Google UX Design, Coursera, 2025", "Service Design, Udemy, 2025",
          "Adobe Experience Manager Practitioner, 2020", "PSPO I, Scrum.org, 2019", "BA (Hons) Business Studies, UWE"]
