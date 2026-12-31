@@ -137,3 +137,39 @@ h3{font-size:20px;line-height:1.3;margin:0;font-weight:600}
 .sq{display:flex;flex-wrap:wrap;gap:6px}.sq i{width:28px;height:28px;border-radius:6px;background:var(--brand)}.sq i.base{background:#94A3B8}
 .fig+p,.fig+.fig{margin-top:20px}
 @media(max-width:600px){.grid2,.cap{grid-template-columns:minmax(0,1fr)}}
+
+/* outcomes and evidence */
+a.stat{display:block;color:var(--ink);text-decoration:none;transition:background .2s}a.stat:hover{background:var(--panel);color:var(--ink)}
+a.stat .big{margin:0 0 10px}a.stat p b{color:var(--ink);font-weight:600;font-size:16px}a.stat p+p+p{margin-top:4px}
+a.stat.dark,a.stat.dark:hover{background:var(--ink);color:#fff}a.stat.dark p b{color:#fff}a.stat.dark .big{color:#fff}
+.ledger{border-top:1px solid var(--line)}
+.ledger a{display:grid;grid-template-columns:130px minmax(0,1.1fr) minmax(0,1.2fr) 130px;gap:20px;align-items:center;padding:16px 8px;border-bottom:1px solid var(--line);color:var(--ink);text-decoration:none}
+.ledger a:hover{background:var(--panel);color:var(--ink)}
+.ledger .org{font-size:14px;font-weight:600;color:var(--brand)}.ledger .aim{color:var(--muted);font-size:15px}
+.ledger .res{font:600 17px/1.35 "Space Grotesk",Inter,sans-serif}.ledger .kind{font-size:14px;color:var(--muted);text-align:right}
+.ins .card h3{margin-bottom:10px}.ins .card p{margin:0;color:var(--muted);font-size:16px}.ins .card p+p{margin-top:10px}.ins b{color:var(--ink)}
+.score{padding:28px;border-radius:16px;background:var(--brand-tint)}
+.score h2{margin-bottom:16px}.score dl{margin:0;display:grid;gap:14px}
+.score dl div{display:grid;grid-template-columns:170px minmax(0,1fr);gap:16px}
+.score dt{font-size:15px;font-weight:600;color:var(--brand-dark)}.score dd{margin:0;font-size:16px;color:#1E293B}
+.facts{list-style:none;margin:0!important;padding:0!important;display:grid;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:20px!important}
+.facts li{font-size:15px!important;color:var(--muted)!important}.facts b{display:block;font:600 34px/1.15 "Space Grotesk",sans-serif;color:var(--ink);margin-bottom:4px}
+.story .srcs{list-style:none;padding:0;gap:0;margin-top:16px;border-top:1px solid var(--line)}
+.srcs li{padding:14px 0;border-bottom:1px solid var(--line)}.srcs a{font-weight:600;font-size:16px}.srcs span{display:block;font-size:15px;color:var(--muted)}
+@media(max-width:900px){.ledger a{grid-template-columns:minmax(0,1fr) auto;gap:4px 16px}.ledger .org{order:1}.ledger .kind{order:2}.ledger .res{order:3;grid-column:1/-1}.ledger .aim{order:4;grid-column:1/-1}}
+@media(max-width:600px){.score dl div{grid-template-columns:minmax(0,1fr);gap:2px}.facts{grid-template-columns:minmax(0,1fr)!important}.score{padding:20px}.top .nav{gap:0;font-size:14px}.top .nav a:not(.cta){padding:10px 6px}.top .nav a.cta{padding:10px 12px;margin-left:4px}}
+@media(max-width:480px){.top .nav a.cta{position:absolute;right:16px;top:14px}}
+
+/* themed case studies */
+.themes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.theme{border:1px solid var(--line);border-radius:16px;padding:24px 24px 8px;display:flex;flex-direction:column}
+.theme>p{margin:8px 0 16px;font-size:15px;color:var(--muted)}
+.theme ul{list-style:none;margin:0;padding:0}.theme li{border-top:1px solid var(--line)}
+.theme a{display:grid;padding:16px 8px;margin:0 -8px;border-radius:8px;color:var(--ink);text-decoration:none}
+.theme a:hover{background:var(--panel);color:var(--ink)}.theme a:hover .t{text-decoration:underline}
+.theme .n{font:600 26px/1.2 "Space Grotesk",Inter,sans-serif;color:var(--brand)}.theme .l{font-size:15px;font-weight:600}
+.theme .t{font-size:15px;color:var(--muted);margin-top:6px}.theme .o{font-size:13px;color:var(--soft);margin-top:6px}.theme .o b{color:var(--brand);font-weight:600}
+.theme:last-child{grid-column:1/-1}.theme:last-child ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 24px}
+@media(min-width:901px){.theme:not(:last-child)>p{min-height:4.8em}.theme:not(:last-child)>h3{min-height:2.6em}}
+@media(max-width:900px){.themes{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.theme:last-child ul{grid-template-columns:minmax(0,1fr)}}

@@ -19,6 +19,8 @@ THEMES = {
     "frog": dict(brand="#111111", dark="#111111", tint="#F1F1F1", font="Inter, system-ui, sans-serif", weight="600", label="Frog"),
 }
 
+STATS = "https://digital.nhs.uk/data-and-information/publications/statistical/nhs-app-statistics/november-2026"
+
 DISCLAIMER = ("Organisation colours are used to show where the work happened. This is a personal portfolio "
               "and isn't affiliated with or endorsed by any of these organisations.")
 
@@ -57,8 +59,26 @@ def flow(a_big, a_txt, b_big, b_txt, caption, arrow="→"):
             f'<div class="box on"><b>{b_big}</b>{b_txt}</div></div><figcaption>{caption}</figcaption></figure>')
 
 
+def facts(items, caption):
+    cells = "".join(f"<li><b>{n}</b>{t}</li>" for n, t in items)
+    return f'<figure class="fig"><ul class="facts">{cells}</ul><figcaption>{caption}</figcaption></figure>'
+
+
 def ul(*items):
     return "<ul>" + "".join(f"<li>{i}</li>" for i in items) + "</ul>"
+
+
+def scorecard(o):
+    rows = [("Target outcome", o["target"]), ("How we measured it", o["measure"]), ("Result", f'<b>{o["result"]}</b>'), ("Worth knowing", o["note"])]
+    return ('<section class="score" aria-label="Outcome summary"><h2>The outcome in brief</h2><dl>'
+            + "".join(f"<div><dt>{k}</dt><dd>{v}</dd></div>" for k, v in rows) + "</dl></section>")
+
+
+def sources(items):
+    lis = "".join(f'<li><a href="{u}">{t}</a><span>{d}</span></li>' for t, u, d in items)
+    return ('<section class="public"><h2>On the public record</h2><p>Independent sources that show the launch or its context. '
+            'Whole-service figures are the work of many teams, not just mine.</p>'
+            f'<ul class="srcs">{lis}</ul></section>')
 
 
 def quote(t):
@@ -68,31 +88,49 @@ def quote(t):
 CASES = [
     dict(
         slug="nhs-app-navigation-redesign", theme="nhs",
-        meta="NHS England · NHS App · Senior Product Manager · 2023",
-        title="Redesigning the NHS App's navigation, against a ministerial deadline",
-        lede="The NHS App had added lots of new services, and people were struggling to find them. My team redesigned the navigation. The version that was best for users couldn't be ready by the October 2023 deadline, so I had to make the case for a different plan.",
-        card_num="+12.4%", card_lab="satisfaction", card_sum="Three MVP options, honest confidence levels, and a plan leadership could take to the minister.",
-        kpis=[("+12.4%", "satisfaction"), ("−32%", "abandonment across six GP journeys"), ("3", "MVP options assessed")],
-        glance=[("Organisation", "NHS England"), ("Product", "NHS App, 40m+ users"), ("My role", "Senior Product Manager, leading the product team"),
+        meta="NHS England · NHS App · Senior Product Manager · 2023 to 2026",
+        title="Redesigning the NHS App's navigation, then improving it again",
+        lede="The NHS App had added lots of new services, and people were struggling to find them. We redesigned the navigation in 2023, against a ministerial deadline. Then we kept measuring, went back to users, and redesigned the structure itself in 2026.",
+        card_num="+12.4%", card_lab="satisfaction", card_sum="Two redesigns, three years apart: launch, measure, learn, improve.",
+        kpis=[("+12.4%", "satisfaction after the 2023 redesign"), ("−32%", "abandonment across six GP journeys, 2023"), ("12", "rounds of research behind the 2026 redesign")],
+        glance=[("Organisation", "NHS England"), ("Product", "NHS App, 39.8m registered users"), ("My role", "Senior Product Manager, leading the product team"),
                 ("Worked with", "Delivery, design and technology leads, our release manager, and the Product & Platforms leadership team"),
-                ("Methods", "Research, analytics, MVP scenario planning, phased app store roll-out")],
+                ("Methods", "Card sorting, tree testing, usability and accessibility testing, analytics, MVP scenario planning, phased app store roll-out")],
+        ledger='Abandonment down 32%, satisfaction up 12.4%',
+        outcome=dict(target='Take effort out of finding services, so more people complete their journeys.',
+                     measure='Satisfaction, and abandonment across six GP journeys, before and after the 2023 launch.',
+                     result='Satisfaction up 12.4% and abandonment down 32% after the 2023 redesign.',
+                     note='This is a before-and-after comparison, not a controlled test. The 2026 redesign built on it, with 12 rounds of research.',
+                     kind='Before and after', short='More people finish the GP journeys they start'),
+        sources=[('NHS App release notes, December 2023', 'https://www.nhs.uk/nhs-services/online-services/nhs-app/nhs-app-help-and-support/nhs-app-release-notes/', 'The web redesign is listed on 12 December and the app redesign on 15 December 2023.'), ('NHS App release notes, March to June 2026', 'https://www.nhs.uk/nhs-app/nhs-app-help-and-support/nhs-app-technical-information/nhs-app-release-notes/', 'The new home screen, Profile and menu bar on 19 March 2026, then improvements to appointment notes in April and June.'), ('NHS App statistics, November 2026', 'https://digital.nhs.uk/data-and-information/publications/statistical/nhs-app-statistics/november-2026', 'The scale the navigation serves today: 95.3 million logins in a month, 53% more than a year earlier.')],
         sections=[
-            ("The situation", "<p>Since the last redesign, lots of new services had been added to the app. Research and analytics showed people were finding it harder to locate what they needed, especially anything outside the core services. Our target outcome was to take effort out of finding those services, so more people completed their journeys.</p>"
+            ("2023: the problem", "<p>Since the last redesign, lots of new services had been added to the app. Research and analytics showed people were finding it harder to locate what they needed, especially anything outside the core services. Our target outcome was to take effort out of finding those services, so more people completed their journeys.</p>"
                               "<p>We were changing the global navigation, so almost every page was affected. There was a ministerial commitment to deliver by October 2023, but our forecast for the MVP that offered most value to users was late November or early December.</p>"),
-            ("What I did", ul("With our delivery, design and technology leads, I worked up three other MVP options and assessed each one on impact, risk, feasibility and timeframe.",
+            ("2023: what I did", ul("With our delivery, design and technology leads, I worked up three other MVP options and assessed each one on impact, risk, feasibility and timeframe.",
                               "I gave every timeframe a delivery confidence percentage, based on how many unknowns were left in the development work.",
                               "I described each option's limits from a user's point of view, using our research.",
                               "I protected time for regression testing and a phased roll-out through the app stores, so we could watch stability and feedback as we scaled up through winter, a busy time for the NHS.",
                               "With our release manager, I set out what leadership could trade to go faster, and the risk of each: less automated regression testing, which meant more bugs and tech debt, or a big-bang release we couldn't learn from.",
                               "I talked the recommendation through with key members of the leadership team one by one, before it went to the whole group.")),
-            ("What happened", steps([("Plan", "Ministerial commitment: October 2023", False),
+            ("2023: what happened", steps([("Plan", "Ministerial commitment: October 2023", False),
                                      ("October", "Released to NHS staff, including our leadership team, for internal testing", False),
-                                     ("November", "Staggered public roll-out through the app stores", False),
+                                     ("Nov to Dec", "Staggered public roll-out through the app stores", False),
                                      ("Result", "Satisfaction up 12.4%, drop-off down 32%", False)],
                                     "Leadership agreed to take the November date to the minister. The October staff release showed real progress and bought us time to test properly.")
                               + bars([("Abandonment before the redesign", "baseline", 100, True), ("Abandonment after", "32% lower", 68, False)],
                                      "Drop-off across six GP journeys after the redesign.")),
-            ("What it shows", quote("A deadline is a constraint, not a reason to ship the wrong thing. Giving leaders real options, with honest confidence levels, made the user-centred plan the easy one to back.")),
+            ("2026: going back to the structure", "<p>We didn't treat the 2023 launch as the finish line. We kept measuring, and used what we learned to look again at how the whole app was organised, not just its menus.</p>"
+                + facts([("12", "rounds of mixed-methods research"), ("60+", "services sorted by users into groups that made sense to them"), ("12", "core journeys tested, old navigation against new")],
+                        "The research programme I helped design with our lead researcher.")
+                + "<p>The clearest insight was that people see the app as a way to get care, not as a set of categories. Familiar tasks like prescriptions and appointments worked much better than broad labels.</p>"
+                + "<p>I set objectives, wrote recruitment criteria, ran sessions with patients and clinicians, and owned the analysis for several rounds. We worked with RNIB, RNID and NRAS, and tested with people who use assistive technology.</p>"),
+            ("2026: what changed", steps([("Home", "A new home screen that leads with health tasks", False),
+                                          ("Three areas", "Home, Messages and Profile, in one menu bar", False),
+                                          ("Health record", "Split into sections people can go straight to", False),
+                                          ("After launch", "Appointment notes made easier to find, then easier to read", False)],
+                                         "The new structure launched in March 2026, with improvements in April and June.")
+                + '<p>Splitting up the health record was a project of its own. <a href="nhs-app-health-record.html">Read how we did it safely</a>.</p>'),
+            ("What it shows", quote("A deadline is a constraint, not a reason to ship the wrong thing. Giving leaders real options, with honest confidence levels, made the user-centred plan the easy one to back. And launch is where the learning starts, so plan for the version after it.")),
         ]),
     dict(
         slug="nhs-app-health-record", theme="nhs",
@@ -104,6 +142,12 @@ CASES = [
         glance=[("Organisation", "NHS England"), ("Product", "NHS App GP health record"), ("My role", "Senior Product Manager"),
                 ("Worked with", "Clinical safety, information governance, technical architecture, performance analysts, data engineers, user research, design, content design and the GP IT supplier"),
                 ("Methods", "Cross-functional workshops, incident data, rapid prototyping, technical spike, performance testing, Splunk dashboards")],
+        ledger='4 warnings instead of 7, with sections ready to open',
+        outcome=dict(target='Make each part of the record easier to find, without weakening clinical safety or slowing it down.',
+                     measure='Incident data and user testing for the warnings. Before-and-after load times in Splunk for speed.',
+                     result='Warnings on 4 sections instead of 7, and the 2 to 3 second wait gone from inside the record.',
+                     note="The slow call still happens. We moved it to login, where people expect a pause, and tested that they didn't notice.",
+                     kind='Before and after', short='People reach sensitive records safely, without the wait'),
         sections=[
             ("The situation", "<p>The GP health record grouped seven kinds of information in one place. Research told us that giving each one its own section in the new navigation would make them much easier to find.</p>"),
             ("Problem one: a warning on every section", "<p>Late in planning, our clinical safety team asked whether each new section needed its own warning screen. Those screens matter. They protect people from seeing distressing news, like a worrying test result, before they've spoken to a clinician, and they help protect people in coercive relationships. But our data showed people often looked at several sections in one visit, so they'd have had to click through warning after warning.</p>"
@@ -133,6 +177,13 @@ CASES = [
         kpis=[("1.5m", "patients reached"), ("£80k", "a month saved on appointment reminders alone"), ("£1m+", "annual operational savings")],
         glance=[("Organisation", "NHS England"), ("Product", "NHS App messaging"), ("Partner", "Accurx"),
                 ("My role", "Owned the vendor partnership end to end"), ("Worked with", "Accurx, clinical safety, technical and operational teams, GP practices")],
+        ledger='£1m+ saved a year, 1.5m patients reached',
+        outcome=dict(target='Cut what the NHS pays to text patients, and give people one place for messages from their GP.',
+                     measure='Patients and practices reached in the phased rollout, and text message costs avoided.',
+                     result='1.5 million patients reached across 107 practices. More than £1m a year saved.',
+                     note='Appointment reminders alone save about £80k a month, or £960k over a year, so most of the saving comes from one message type.',
+                     kind='Costs avoided', short='The NHS spends less on texting patients'),
+        sources=[('Digital Health, October 2023', 'https://digitalhealth.net/2023/10/accurx-integrates-batch-messaging-to-patients-to-nhs-app', 'Coverage of Accurx batch messaging going live in the NHS App after a three-month trial.'), ('NHS England, May 2024', 'https://www.england.nhs.uk/2024/05/nhs-app-messaging-saved-nhs-more-than-1-million-in-last-year/', "NHS England's own estimate for all NHS App messaging in 2023/24: at least £1.1m saved on 22.5 million messages."), ('NHS App statistics, November 2026', 'https://digital.nhs.uk/data-and-information/publications/statistical/nhs-app-statistics/november-2026', 'The channel today: 54.3 million messages delivered in a month, 52% more than a year earlier.')],
         sections=[
             ("The situation", "<p>NHS England was paying high SMS costs for messages from GP practices to patients, sent through Accurx. Messages in the NHS App are free, and they give patients more choice about how they hear from their practice.</p>"),
             ("What I did", steps([("Requirements", "Agreed what the integration had to do for patients and practices", False),
@@ -142,7 +193,9 @@ CASES = [
                                  "From requirements to rollout.")),
             ("What happened", '<figure class="fig"><div class="dots" role="img" aria-label="107 dots, one for each GP practice in the phased rollout">' + "<i></i>" * 107 + '</div>'
                               '<figcaption>Each dot is one of the 107 GP practices in the phased rollout, which reached 1.5 million patients.</figcaption></figure>'
-                              "<p>GPs using Accurx can now send messages straight to the NHS App for free, and every Accurx practice in England is covered. Appointment reminders alone save about £80k a month, and operational savings are more than £1m a year.</p>"),
+                              + facts([("£80k", "saved a month on appointment reminders"), ("£960k", "the same saving over a year"), ("£1m+", "total annual operational savings")],
+                                      "Where the saving comes from. The yearly reminder figure is the monthly one multiplied by 12.")
+                              + "<p>GPs using Accurx can now send messages straight to the NHS App for free, and every Accurx practice in England is covered. Appointment reminders alone save about £80k a month, and operational savings are more than £1m a year.</p>"),
             ("What it shows", quote("Owning a supplier partnership in a regulated service means owning the safety case and the rollout, not just the requirements.")),
         ]),
     dict(
@@ -154,10 +207,18 @@ CASES = [
         kpis=[("~120", "screens moving to native"), ("7", "feature teams coordinated"), ("8", "product teams on the design system")],
         glance=[("Organisation", "NHS England"), ("Product", "NHS App logged-in journeys and design system"), ("My role", "Product lead for re-platforming; owner of the design system"),
                 ("Worked with", "7 feature teams, engineering, design, data, clinical safety, suppliers"), ("Tools", "Native iOS and Android, VS Code, GitHub, Microsoft Copilot")],
+        ledger='Fewer bespoke components across 8 teams',
+        outcome=dict(target='Make the busiest journeys more usable and accessible, on foundations other teams can build on.',
+                     measure='For the design system, the number of pull requests for bespoke components. Native journeys will be compared with the web versions they replace.',
+                     result='Bespoke component requests fell in both major programmes. The native move is still in progress.',
+                     note='User outcomes for native will follow once the journeys are live.',
+                     kind='In progress', short='Teams build on shared parts, not one-offs'),
         sections=[
             ("The situation", "<p>The NHS App's busiest logged-in journeys were built as Vue.js web views inside the app. Native screens are more usable and more accessible, so we're moving them across.</p>"),
             ("What I'm doing", flow("6", "journeys in older Vue.js web views", "~120", "native iOS and Android screens", "Rolled out across 7 feature teams.")
                                + ul("Coordinating the roll-out across 7 feature teams.",
+                                    "Making the call to fix the foundations first. I deferred eye-catching features, like offline access to messages and records, so we could put a new state management model in place that every team can build on.",
+                                    "Watching real use in an accessibility lab. We filmed over people's shoulders so they could use our prototype on their own iPhone as they normally would.",
                                     "Building accessibility in: dynamic text sizing, high-contrast and dark mode, and the platforms' accessibility APIs.")),
             ("The design system underneath", "<p>I own the NHS App design system: its components, design tokens, documentation, guidance and onboarding for 8 product teams. Through two major programmes, pull requests for bespoke components fell as teams moved onto shared components.</p>"),
             ("Bringing AI into how we work", "<p>I introduced AI-assisted workflows to the team: VS Code and GitHub-based prompt automation with skill.md files, and Microsoft Copilot in agent mode. They've greatly sped up how we get from discovery to backlog.</p>"),
@@ -168,9 +229,15 @@ CASES = [
         title="A/B testing clearer signposts to online consultations",
         lede="People were getting lost when the NHS App handed them over to online consultation services run by other providers. We tested a simple fix: tell them who the provider is.",
         card_num="24.02%", card_lab="conversion, up from 22.59%", card_sum="A small change to navigation, tested properly with hundreds of thousands of users.",
-        kpis=[("22.59%", "conversion without the change"), ("24.02%", "conversion with it"), ("~364k", "PATCHS users in the test")],
+        kpis=[("22.59%", "conversion without the change"), ("24.02%", "conversion with it"), ("+6.3%", "relative uplift, tested with about 364,000 people")],
         glance=[("Organisation", "NHS England"), ("Product", "NHS App links to online consultation services"), ("My role", "Senior Product Manager"),
                 ("Methods", "Hypothesis-led A/B testing")],
+        ledger='Conversion up from 22.59% to 24.02%',
+        outcome=dict(target='Fewer people giving up when the app hands them to another provider.',
+                     measure='A/B test with 10% of PATCHS users, about 364,000 people.',
+                     result='Conversion rose from 22.59% to 24.02%.',
+                     note='That is a 6.3% relative improvement, or about 1,430 more people getting through for every 100,000 in the test.',
+                     kind='Controlled test', short='More people reach an online consultation'),
         sections=[
             ("The situation", "<p>The NHS App links to online consultation services from other providers. People weren't sure who the provider was, or why the design changed after they tapped the link. Some gave up.</p>"),
             ("What we did", quote("Hypothesis: adding the online consultation provider's name to the navigation will increase confidence and reduce abandonment.")
@@ -189,14 +256,20 @@ CASES = [
         card_num="+16%", card_lab="loan applications", card_sum="Application and fraud-check journeys shipped days after government announcements.",
         kpis=[("+16%", "loan applications vs. the old journey"), ("Days", "from announcement to live"), ("3", "PMs I line-managed")],
         glance=[("Organisation", "NatWest, Business Banking"), ("My role", "Product Manager with full product ownership"),
-                ("Worked with", "Product, Legal, Risk, Compliance, Credit and Front Office Transformation"), ("Also", "Line-managed three junior PMs")],
+                ("Worked with", "Product, Legal, Risk, Compliance, Credit and Front Office Transformation"), ("Also", "Line-managed three PMs")],
+        ledger='Applications up 16%',
+        outcome=dict(target='Get emergency funding to businesses quickly, and take pressure off the phone lines.',
+                     measure='Loan applications from May 2020 to March 2021, against the baseline before the journey went digital.',
+                     result='Applications up 16%, with journeys live within days of each announcement.',
+                     note="Demand was unusual in that period, so this isn't a controlled comparison.",
+                     kind='Before and after', short='More businesses can apply for emergency funding'),
         sections=[
-            ("The situation", "<p>Businesses needed emergency funding quickly, and a huge number of customers applied for government-backed loans. NatWest needed digital loan journeys live within days of each government announcement, with fraud checks built in.</p>"),
+            ("The situation", "<p>Businesses needed emergency funding quickly, and a huge number of customers applied for government-backed loans, more than the phone lines could absorb. NatWest needed digital loan journeys live within days of each government announcement, with fraud checks built in.</p>"),
             ("What I did", ul("Shipped the application and fraud-check journeys within days of each government announcement.",
                               "Kept Legal, Risk, Compliance and Credit informed, with risks and mitigations out in the open, so we could move fast and stay compliant.")),
             ("What happened", bars([("Applications before digitisation", "baseline", 86, True), ("Applications after", "+16%", 100, False)],
-                                   "Loan applications against the pre-digitisation baseline.")),
-            ("Looking after the team", "<p>The pace was intense for months. New teams were formed, the targets were aggressive, and everyone was suddenly working from home. I line-managed three junior PMs through it.</p>"
+                                   "Loan applications from May 2020 to March 2021, against the pre-digitisation baseline.")),
+            ("Looking after the team", "<p>The pace was intense for months. New teams were formed, the targets were aggressive, and everyone was suddenly working from home. I line-managed three PMs through it, two junior and one mid-weight.</p>"
                 + ul("Nothing clever: a weekly one-to-one we called TFI Friday, to talk about anything, work or not, including highlights and challenges.",
                      "I tried to model good habits: blocking out focus time and breaks in my calendar, not messaging out of hours, and checking each person's workload with their project lead every sprint.",
                      "I moved one of my team to reduced hours so he could manage childcare.",
@@ -207,15 +280,21 @@ CASES = [
     dict(
         slug="natwest-connect", theme="natwest",
         meta="NatWest · Business Banking · Product Manager",
-        title="Getting the whole bank behind a new vision for business banking",
-        lede="NatWest wanted to offer small businesses more than payments, before fintechs like Tide and Monzo won them over. I helped shape that vision, called Connect, and got the rest of the business division behind it.",
-        card_num="3 sprints", card_lab="to a working prototype", card_sum="Research-led vision, a town hall film, advocates in every team, and a supplier integration in three sprints.",
-        kpis=[("3 sprints", "to a working cash flow insights prototype"), ("20,000+", "daily visitors we load-tested for"), ("Every", "proposition team had an advocate in our sprints")],
+        title="Testing a new vision for business banking before the bank built it",
+        lede="NatWest wanted to offer small businesses more than payments, before fintechs like Tide and Monzo won them over. I helped shape that vision, called Connect, got the business division behind it, and tested whether customers would really change how they work.",
+        card_num="6 weeks", card_lab="of real use, before any big build", card_sum="20 interviews, a working prototype and a diary study showed what a dashboard would have to beat.",
+        kpis=[("20", "business owners interviewed"), ("3 sprints", "to a working cash flow insights prototype"), ("6 weeks", "diary study with live Open Banking data")],
         glance=[("Organisation", "NatWest, Business Banking"), ("Product", "NatWest Connect"), ("My role", "Product Manager"),
-                ("Partner", "Personetics (open banking insights)"), ("Methods", "Jobs-to-be-done interviews, personas and journey maps, technical spike, load testing")],
+                ("Partner", "Personetics (open banking insights)"), ("Methods", "Jobs-to-be-done interviews, diary study, personas and journey maps, technical spike, load testing")],
+        ledger='Weak case found in 6 weeks, before a big build',
+        outcome=dict(target='Find out whether a single dashboard would help small businesses enough to change how they manage money.',
+                     measure='Interviews with 20 business owners, then a six-week diary study using a prototype with live Open Banking data.',
+                     result="It wasn't enough to replace their spreadsheets and accounting software, and we knew before any significant build.",
+                     note='The diary study tested what owners did over time, not just what they told us in interviews.',
+                     kind='Diary study', short="The bank avoids building something people won't switch to"),
         sections=[
             ("The situation", "<p>The idea behind Connect was one dashboard that brought NatWest's new digital services, like invoicing and payroll, together with better ways to see cash flow. It needed other proposition teams to work with us, so we were really pitching to the rest of the bank.</p>"),
-            ("Starting with users", "<p>I led generative research with managing directors, founders and finance directors to understand their jobs to be done. We built personas and journey maps, and those insights shaped the Connect roadmap.</p>"),
+            ("Starting with users", "<p>I led generative research with 20 business owners and leaders, from sole traders to scale-ups, often in their own workplaces, to understand their jobs to be done. We built personas and journey maps, and those insights shaped the Connect roadmap.</p>"),
             ("Getting the bank on board", ul("I commissioned one of the bank's agencies to make a vision film for the quarterly town hall. It showed how Connect would give other teams' services more exposure and help stop customers leaving.",
                                              "I recruited an advocate from each proposition team. They came to our sprint demos and backlog refinement, so communication went both ways.")),
             ("Proving it could work", "<p>We integrated cash flow insights from Personetics, an open banking supplier, into the prototype. With design and research we chose the insights small businesses found most useful, like supplier overspend alerts: “You've spent 45% more with Supplier X this month.”</p>"
@@ -223,32 +302,47 @@ CASES = [
                      "I brought in our lead technical architect and planned load testing in Postman for a possible private beta with 20,000+ daily visitors.",
                      "I embedded an information governance colleague in the squad, so working with real customer data stayed FCA-compliant without slowing us down.",
                      "I embedded the supplier's developer in our team for a sprint, so we could style the insights to NatWest's standards in real time.")),
-            ("What happened", "<p>The film and the advocates built real excitement across the bank, and the advocates helped us plan the detailed collaboration we needed to test individual features. We had a working proof of concept within three sprints, built so we could add the rest of the insights easily later.</p>"),
-            ("What it shows", quote("A strategy only works if other teams want to be part of it. Showing them what was in it for them did more than any slide deck.")),
+            ("What six weeks of real use showed", steps([("Interviews", "20 owners told us where managing money was hard", False),
+                                                        ("Prototype", "Accounts, invoices and payments in one place", False),
+                                                        ("Diary study", "Six weeks with live Open Banking data", False),
+                                                        ("Finding", "Not enough to replace the tools people already had", True)],
+                                                       "From what people said to what they did.")
+                + "<p>I designed the diary study and owned the analysis. Owners already had spreadsheets for cash flow and accounting software wired into their other systems. A dashboard that only showed the same information in one place didn't give them enough reason to switch.</p>"),
+            ("What happened", "<p>The film and the advocates built real excitement across the bank, and the advocates helped us plan the detailed collaboration we needed to test individual features. We had a working proof of concept within three sprints, built so we could add the rest of the insights easily later.</p><p>The diary study then challenged the idea itself, before the bank had paid for any significant build. The findings fed into Business Banking strategy.</p>"),
+            ("What it shows", quote("Getting a bank excited about an idea is one job. Finding out whether customers will change their habits for it is another, and it is the one that saves the money.")),
         ]),
     dict(
         slug="natwest-supply-chain-health", theme="natwest",
         meta="NatWest · Business Banking · Product Manager · 2020",
         title="Unblocking a product by testing the risk, not arguing about it",
-        lede="During COVID-19 my team built a tool to help small businesses check the financial health of their suppliers. Users liked it, but governance blocked it. I got it launched by testing their concern at scale.",
-        card_num="30%", card_lab="of visitors, then everyone", card_sum="A blocked zero-to-one product, launched in stages against a clear evidence threshold.",
-        kpis=[("< 3 months", "from idea to alpha"), ("90%", "neutral or positive feedback needed to move on"), ("30%", "of NatWest Business website visitors, then everyone")],
+        lede="During COVID-19 my team built a tool to help small businesses check the financial health of their suppliers. Users liked it, but governance blocked it. I got it in front of real customers by turning their concern into a test, and then recommended stopping when the evidence came in.",
+        card_num="53", card_lab="of 1,000 visitors finished, so we stopped", card_sum="A blocked product, a two-week live beta, and a clear decision not to spend more on it.",
+        kpis=[("< 3 months", "from idea to alpha"), ("~1,000", "visitors in a two-week live beta"), ("5%", "completed it, so we stopped")],
         glance=[("Organisation", "NatWest, Business Banking"), ("My role", "Lead PM, Small Business R&D programme"),
                 ("Worked with", "My team leads, the bank's governance community, help desk and social media teams"), ("Methods", "Prototyping, UserZoom testing, staged roll-out, sentiment thresholds")],
+        ledger='Stopped after 2 weeks, at 5% completion',
+        outcome=dict(target='Help small businesses judge the financial health of their suppliers during COVID-19.',
+                     measure='A two-week public beta shown to 10% of NatWest Business website traffic, with a survey inside the tool.',
+                     result='About 1,000 visitors, 53 completions (5%), and an average recommend score of 3 out of 6. I recommended stopping.',
+                     note='Usability testing with 12 people had pointed the other way. The beta cost two weeks, and saved us scaling the wrong product.',
+                     kind='Live beta', short="The bank stops investing in a product people don't use"),
         sections=[
             ("The situation", "<p>We were asked how NatWest could help small businesses with the economic impact of COVID-19. We built a Supply Chain Health Tool that showed key financial health measures for any limited company, using public Companies House data.</p>"
                               "<p>The concept tested well. But governance leads worried about reputational risk: what if the tool gave one of the bank's own customers a poor rating? Leadership blocked further testing, after encouraging the idea earlier on. The team had worked hard to reach alpha in under three months, so it was a real blow.</p>"),
             ("What I did", ul("I designed a staged roll-out to gather evidence on the exact risk governance had raised, watching the help desk, surveys and social media as more people saw the tool.",
                               "I set review points with clear thresholds: we'd only move on if at least 90% of feedback was neutral or positive.",
                               "I brought my team leads into a month of negotiation with governance, so they owned the plan and understood the concerns.")
-                           + steps([("Alpha", "Prototype tested with participants on UserZoom", False),
-                                    ("30%", "Shown to 30% of NatWest Business website visitors, still surveying", False),
-                                    ("Everyone", "Opened to all visitors once feedback cleared the threshold", False),
-                                    ("Stop", "Stopped when engagement fell short of what research predicted", True)],
+                           + steps([("Alpha", "Prototype tested with 12 people on UserZoom", False),
+                                    ("Agreement", "Governance backs a staged plan with clear thresholds", False),
+                                    ("Live beta", "Two weeks, shown to 10% of NatWest Business website traffic", False),
+                                    ("Stop", "Stopped when use fell short of what research predicted", True)],
                                    "The tool's path from blocked concept to a decision.")),
-            ("What happened", "<p>Governance agreed to the plan, and the tool went from blocked to live for every visitor. Once it was live, engagement fell short of what our research had predicted, so I stopped it.</p>"
+            ("What happened", "<p>Governance agreed to the plan, and the tool went from blocked to live. Then real use told a different story from our testing.</p>"
+                              + bars([("Visited the tool", "about 1,000", 100, True), ("Completed it", "53 (5%)", 5.3, False)],
+                                     "Two-week public beta on 10% of NatWest Business website traffic. The site had about 80,000 visitors a day.")
+                              + "<p>In usability testing, most of our 12 participants said they'd use the data as a starting point for looking into a supplier. In the beta, the average recommend score was 3 on a scale of 0 to 6, and the comments explained why: owners check on a supplier by talking to them. I recommended we didn't take it further.</p>"
                               "<p>Across the wider Small Business R&D programme we validated, then de-prioritised, several concepts at alpha. What we learned fed directly into Business Banking strategy.</p>"),
-            ("What it shows", quote("Governance concerns are hypotheses too, and you can test them. And I'd rather learn early that people don't use something than keep building it.")),
+            ("What it shows", quote("Governance concerns are hypotheses too, and you can test them. And what people say in a session isn't always what they do, so it's worth seeing both before investing more.")),
         ]),
     dict(
         slug="natwest-design-sprints", theme="natwest",
@@ -259,6 +353,12 @@ CASES = [
         kpis=[("6 → 12", "discovery projects a quarter"), ("12 → 6", "weeks per discovery"), ("5 days", "from hypothesis to a tested prototype")],
         glance=[("Organisation", "NatWest, Digital Innovation programme"), ("My role", "Product Manager"),
                 ("Worked with", "Head of department, six discovery teams, an external innovation agency"), ("Methods", "Design sprints, RFP and vendor management, alpha and beta prototypes")],
+        ledger='6 to 12 discovery projects a quarter',
+        outcome=dict(target='Test more ideas each quarter, with more confidence in the result.',
+                     measure='Discovery projects completed each quarter, and weeks per project, across six teams.',
+                     result='From 6 to 12 projects a quarter, and from 12 weeks to 6.',
+                     note='Speed only matters if decisions get better. The time saved went into more rounds of testing with users.',
+                     kind='Before and after', short='Teams learn twice as fast'),
         sections=[
             ("The situation", "<p>The programme tested new ideas for the NatWest website and app with proposition owners across the bank. Six teams each ran one discovery a quarter, over twelve weeks. That led to a recommendation, but only after a lot of time and budget.</p>"
                               "<p>I wanted two things: more confidence in what came out of discovery, with more time to test and refine with users, and a shorter process so we could run more projects.</p>"),
@@ -278,6 +378,12 @@ CASES = [
         kpis=[("2", "countries' delivery teams"), ("Web + iOS", "configurator launch"), ("Every", "UK franchised retailer on the iOS app")],
         glance=[("Organisation", "Volkswagen UK, Passenger Cars"), ("Roles", "Senior Account Manager and Account Director at Tribal Worldwide (2010 to 2013); Digital Product Owner (2017 to 2018)"),
                 ("Worked with", "Agency teams, VW UK IT, compliance, product marketing, VW Group roll-out team in Wolfsburg"), ("Methods", "Evaluative research, MoSCoW prioritisation, backlog ownership")],
+        ledger='Launched on web and iOS from two countries',
+        outcome=dict(target='Launch one configurator that works for UK customers on web and iOS.',
+                     measure='Launch of the agreed MVP on both platforms.',
+                     result='Live on volkswagen.co.uk and iOS, delivered by teams in London and Wolfsburg.',
+                     note='This is a delivery result rather than a sales one.',
+                     kind='Delivered', short='Car buyers can configure on web and iOS'),
         sections=[
             ("Agency side, 2010 to 2013", "<p>At Tribal Worldwide I oversaw the account's move from a single desktop website to a responsive platform and a consumer iOS app, the Volkswagen UK Car Configurator. We also rolled out a national retailer iOS app to every franchised Volkswagen retailer in the UK, and kept improving the sales performance of volkswagen.co.uk with strategy, UX and design leads.</p>"),
             ("In-house, 2017 to 2018", flow("London", "UK delivery team", "Wolfsburg", "VW Group roll-out team", "One backlog, two countries.", "↔")
@@ -295,6 +401,13 @@ CASES = [
         kpis=[("+23%", "Stagecoach conversion"), ("£630k", "extra Stagecoach ticket revenue"), ("+50%", "AA Breakdown conversion")],
         glance=[("Agency", "Frog (formerly Rufus Leonard)"), ("Clients", "Stagecoach, The AA, London Business School, Lloyds Bank"),
                 ("My role", "Digital Account Director and project lead"), ("Recognition", "Sitecore 2015 Experience Awards: Best use of contextual intelligence")],
+        ledger='Stagecoach revenue up £630k, AA conversion up 50%',
+        outcome=dict(target='Turn two large website rebuilds into more online sales.',
+                     measure='Conversion and revenue after each relaunch. Stagecoach was measured over the first six weeks.',
+                     result='Stagecoach conversion up 23% and ticket revenue up £630k. AA Breakdown conversion up 50%.',
+                     note='Six weeks is an early read, and I led these as agency project lead with large client and partner teams.',
+                     kind='Before and after', short='More people buy bus tickets and breakdown cover online'),
+        sources=[('Sitecore Experience Awards, May 2016', 'https://www.sitecore.com/en-gb/company/press-and-media/press-releases/2016/05/sitecore-announces-uk-winners-of-sitecore-experience-awards-2015', 'Stagecoach named UK winner for Best Use of Contextual Intelligence.'), ('Liverpool Business News, December 2015', 'https://lbndaily.co.uk/stagecoach-bus-passengers-to-benefit-from-transformational-new-website/', 'The Stagecoach launch, designed by Rufus Leonard, as part of a three-year, £11m digital programme.')],
         sections=[
             ("The situation", "<p>Both brands needed large website platform rebuilds. I led the projects, the internal teams and the relationship with board-level client sponsors.</p>"),
             ("Stagecoach UK Bus", bars([("Conversion rate", "+23%", 23 / 50 * 100, False), ("Ticket revenue (£630k)", "+30%", 30 / 50 * 100, False)],
@@ -344,7 +457,9 @@ def case_page(i, c):
     t = c["theme"]
     kp = "".join(f'<div class="kpi"><p class="big">{n}</p><p>{l}</p></div>' for n, l in c["kpis"])
     gl = "".join(f"<div><dt>{k}</dt><dd>{v}</dd></div>" for k, v in c["glance"])
-    secs = "".join(f"<section><h2>{h}</h2>{b}</section>" for h, b in c["sections"])
+    secs = scorecard(c["outcome"]) + "".join(f"<section><h2>{h}</h2>{b}</section>" for h, b in c["sections"])
+    if c.get("sources"):
+        secs += sources(c["sources"])
     prev_c, next_c = CASES[i - 1], CASES[(i + 1) % len(CASES)]
     return (head(f'{c["title"]} | Dan Collins', c["lede"], 1) + header(1) +
             f'<div style="{theme_style(t)}"><section class="band"><div class="wrap"><a class="back" href="../index.html#work">← All case studies</a>'
@@ -355,13 +470,34 @@ def case_page(i, c):
             f'<a href="{next_c["slug"]}.html"><small>Next</small>{next_c["title"]}</a></nav></div></div>' + footer())
 
 
+THEMES_HOME = [
+    ("Making services easier to use", "Finding out where people get stuck, fixing it and measuring the difference.",
+     ["nhs-app-navigation-redesign", "nhs-app-health-record", "nhs-app-ab-test"]),
+    ("Saving money and time at scale", "Changes that cut costs or help many teams deliver faster.",
+     ["nhs-app-patient-messaging", "natwest-design-sprints", "nhs-app-native"]),
+    ("Launching fast, and knowing when to stop", "New products under pressure, with evidence deciding what gets more investment.",
+     ["natwest-covid-loans", "natwest-supply-chain-health", "natwest-connect"]),
+    ("Earlier work: growing online sales", "Large website and app launches, at agencies and in-house.",
+     ["frog-stagecoach-aa", "volkswagen-configurator"]),
+]
+
+
+def theme_block(title, text, slugs):
+    by = {c["slug"]: c for c in CASES}
+    items = "".join(
+        f'<li><a href="case-studies/{c["slug"]}.html" style="{theme_style(c["theme"])}"><span class="n">{c["card_num"]}</span><span class="l">{c["card_lab"]}</span>'
+        f'<span class="t">{c["outcome"]["short"]}</span><span class="o"><b>{THEMES[c["theme"]]["label"]}</b> · {c["outcome"]["kind"]}</span></a></li>'
+        for c in (by[x] for x in slugs))
+    return f'<section class="theme"><h3>{title}</h3><p>{text}</p><ul>{items}</ul></section>'
+
+
 EXPERIENCE = [
-    ("2022 to now", "Senior Product Manager, NHS England", "NHS App (40m+ users). Navigation redesign, GP health record, patient messaging, design system and web-to-native re-platforming."),
-    ("2019 to 2021", "Product Manager, NatWest Business Banking", "COVID-19 loans, NatWest Connect, zero-to-one discovery and design sprints. Line-managed three PMs."),
+    ("2022 to now", "Senior Product Manager, NHS England", "NHS App (39.8m registered users). Two navigation redesigns, GP health record, patient messaging, design system and web-to-native re-platforming."),
+    ("2019 to 2021", "Product Manager, NatWest Business Banking", "COVID-19 loans, NatWest Connect, zero-to-one discovery and design sprints. Line-managed three PMs, two junior and one mid-weight."),
     ("2017 to 2018", "Digital Product Owner, Volkswagen UK", "Launched the car configurator on web and iOS across London and Wolfsburg."),
-    ("2013 to 2017", "Digital Account Director, Frog (formerly Rufus Leonard)", "Stagecoach, The AA, London Business School, Lloyds Bank."),
+    ("2013 to 2016", "Digital Account Director, Frog (formerly Rufus Leonard)", "Stagecoach, The AA, London Business School, Lloyds Bank."),
     ("2010 to 2013", "Account Director, Tribal Worldwide", "Volkswagen UK: responsive platform, configurator and retailer iOS apps."),
-    ("2002 to 2010", "Digitas (formerly Kitcatt Nohr), Eclipse Marketing, dunnhumby", "Integrated and CRM campaigns for Virgin Holidays, Lexus, WWF, Kia and Tesco Clubcard."),
+    ("2004 to 2010", "Digitas (formerly Kitcatt Nohr), Eclipse Marketing, dunnhumby", "Integrated and CRM campaigns for Virgin Holidays, Lexus, WWF, Kia and Tesco Clubcard."),
 ]
 CERTS = ["PM for AI & Data Science, Udemy, 2026", "Google UX Design, Coursera, 2025", "Service Design, Udemy, 2025",
          "Adobe Experience Manager Practitioner, 2020", "PSPO I, Scrum.org, 2019", "BA (Hons) Business Studies, UWE"]
@@ -372,33 +508,37 @@ def track(left, width, colour):
 
 
 def home():
-    # timeline: Dec 2016 to Dec 2026 = 10 years
+    # timeline: Jan 2017 to Dec 2026 = 10 years
     tl = (f'<div class="tl"><div><div class="row"><span><b>NHS England</b></span><span>2022 to now</span></div>{track(51, 49, "#005EB8")}</div>'
           f'<div><div class="row"><span><b>NatWest</b></span><span>2019 to 2021</span></div>{track(21, 29, "#5A287D")}</div>'
           f'<div><div class="row"><span><b>Volkswagen UK</b></span><span>2017 to 2018</span></div>{track(0, 20, "#001E50")}</div></div>'
           '<div class="axis" aria-hidden="true"><span>2017</span><span>2022</span><span>2026</span></div>')
-    cells = '<i></i>' * 8 + '<i class="off"></i>' * 2
     exp = "".join(f'<div><div class="when">{w}</div><div class="what"><b>{r}</b><p>{d}</p></div></div>' for w, r, d in EXPERIENCE)
     certs = "".join(f"<li>{c}</li>" for c in CERTS)
     return (head("Dan Collins | Senior Product Manager", "Senior Product Manager with nearly 10 years improving digital services for the public in large, complex organisations. Case studies from the NHS App, NatWest, Volkswagen and more.", 0)
             + header(0) + '<div class="wrap">'
             '<section class="hero"><div><p class="pill">Senior Product Manager · NHS App</p>'
-            '<h1>Better digital services for the public, in big, complex organisations.</h1>'
+            '<h1>Better digital services for the public, with the evidence to show it.</h1>'
             '<p class="lede">I\'m a Senior Product Manager with nearly 10 years in product. I start with users and evidence, work well within older systems, regulation and tight constraints, and know the best answer isn\'t always new technology. Sometimes it\'s changing how a service works.</p>'
-            '<div class="btns" style="margin-top:28px"><a class="btn blue" href="#work">See case studies</a>'
+            '<div class="btns" style="margin-top:28px"><a class="btn blue" href="#work">See the results</a>'
             f'<a class="btn ghost" href="{CONTACT["linkedin"]}">LinkedIn</a></div></div>'
             f'<div class="card"><p class="label">My career in product</p>{tl}'
-            '<p class="small" style="margin:18px 0 0">Before that, 15 years at digital agencies including Frog, Tribal Worldwide and Digitas.</p></div></section>'
-            '<section class="stats" aria-label="Highlights">'
-            f'<div class="stat"><p>NHS App users</p><p class="big">40m+</p><div class="cells" aria-hidden="true">{cells}</div></div>'
-            '<div class="stat ring"><svg width="76" height="76" viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="15.9" fill="none" stroke="#E2E8F0" stroke-width="4"/><circle cx="18" cy="18" r="15.9" fill="none" stroke="#2446C7" stroke-width="4" stroke-dasharray="32 100" transform="rotate(-90 18 18)"/></svg>'
-            '<div><p class="big" style="margin:0">−32%</p><p>drop-off on GP journeys</p></div></div>'
-            '<div class="stat"><p>Patients reached by the inbox</p><p class="big">1.5m</p><p style="margin-top:8px;color:#475569">across <b>107</b> GP practices</p></div>'
-            '<div class="stat dark"><p>Annual operational savings</p><p class="big">£1m+</p><p style="margin-top:8px">from the in-app patient inbox</p></div></section>'
-            '<section class="section" id="work"><h2>Case studies</h2><p class="sub">Each one takes on the colours of the organisation I did the work for.</p>'
-            f'<div class="grid3">{"".join(card(c) for c in CASES if not c.get("earlier"))}</div>'
-            '<h3 style="margin:48px 0 8px">Earlier work</h3><p class="sub">Before product, at agencies and in-house.</p>'
-            f'<div class="grid2">{"".join(card(c) for c in CASES if c.get("earlier"))}</div></section>'
+            '<p class="small" style="margin:18px 0 0">Before that, 12 years at digital agencies including Frog, Tribal Worldwide and Digitas.</p></div></section>'
+            '<section class="stats" aria-label="Headline results">'
+            '<a class="stat" href="case-studies/nhs-app-navigation-redesign.html"><p class="big">−32%</p><p><b>abandonment on six GP journeys</b></p><p>after the 2023 NHS App redesign. Satisfaction rose 12.4%.</p></a>'
+            '<a class="stat" href="case-studies/nhs-app-patient-messaging.html"><p class="big">£1m+</p><p><b>saved every year</b></p><p>by sending GP messages through the app. 1.5m patients reached.</p></a>'
+            '<a class="stat" href="case-studies/natwest-covid-loans.html"><p class="big">+16%</p><p><b>business loan applications</b></p><p>after digitising NatWest\'s COVID-19 loan journeys.</p></a>'
+            '<a class="stat dark" href="case-studies/natwest-supply-chain-health.html"><p class="big">2 weeks</p><p><b>to stop the wrong product</b></p><p>53 of 1,000 visitors finished it, so we didn\'t scale it.</p></a></section>'
+            '<section class="section" id="work"><h2 id="outcomes">What changed because of the work</h2><p class="sub">Eleven case studies in four themes. Short on time? The first in each theme is the one to read.</p>'
+            f'<div class="themes">{"".join(theme_block(*t) for t in THEMES_HOME)}</div>'
+            '<p class="small" style="margin-top:16px">Results come from team analytics, surveys and reporting at the time. '
+            f'NHS App user numbers are from <a href="{STATS}">NHS England\'s November 2026 statistics</a>. I\'m happy to talk through any of them.</p></section>'
+            '<section class="section" id="insights"><h2>Insights that changed the plan</h2><p class="sub">Four things the evidence taught us, and what we did about them.</p><div class="grid2 ins">'
+            '<div class="card"><h3>People come for care, not categories</h3><p>Card sorting more than 60 services showed that familiar tasks beat broad labels.</p><p><b>So we</b> put tasks like prescriptions and appointments first in the 2026 NHS App redesign.</p></div>'
+            '<div class="card"><h3>What people say isn\'t what they do</h3><p>Most of 12 testers said they\'d use our supplier tool. In a live beta, 5% of visitors finished it.</p><p><b>So we</b> stopped it before the bank spent more.</p></div>'
+            '<div class="card"><h3>A warning on every page stops working</h3><p>People often look at several parts of their health record in one visit, and repeated warnings lose their impact.</p><p><b>So we</b> kept them for the four most sensitive sections out of seven.</p></div>'
+            '<div class="card"><h3>Where a wait happens matters</h3><p>People accept a pause at login, but not once they\'re inside a feature.</p><p><b>So we</b> moved a 2 to 3 second legacy call to login, and users saw no extra delay.</p></div>'
+            '</div></section>'
             '<section class="ways" aria-label="How I work">'
             '<div><b>Users and evidence first</b><p>Interviews, usability tests, Adobe Analytics and A/B tests in Adobe Target decide what we build, and when to stop.</p></div>'
             '<div><b>Regulated settings</b><p>Clinical safety, information governance, fraud and risk are part of the work, not blockers to it.</p></div>'
@@ -407,11 +547,11 @@ def home():
             '<section class="section" id="leading"><h2>Leading people and strategy</h2><p class="sub">Senior product work is as much about people and direction as features.</p>'
             '<div class="grid2 lead">'
             '<div class="card"><h3>Coaching PMs</h3><p>At NHS England I coached a PM through discovery for the app\'s home page redesign: setting a measurable target outcome, adding help desk and analytics data, and running a five-day design sprint. By the next project they were running discovery on their own.</p></div>'
-            '<div class="card"><h3>Looking after people under pressure</h3><p>I line-managed three junior PMs through NatWest\'s COVID-19 loan programme. My team stayed long after I left, and our team stayed in the top quartile for staff satisfaction throughout COVID.</p></div>'
+            '<div class="card"><h3>Looking after people under pressure</h3><p>I line-managed three PMs through NatWest\'s COVID-19 loan programme. My team stayed long after I left, and our team stayed in the top quartile for staff satisfaction throughout COVID.</p></div>'
             '<div class="card"><h3>Building a PM community</h3><p>I set up a fortnightly lean coffee for product managers at NatWest, with topics chosen by a monthly survey. One demo, connecting GitHub to Slack to flag pull requests, was picked up by about five teams, who reported faster delivery.</p></div>'
             '<div class="card"><h3>Setting strategy</h3><p>In 2022 I wrote the brief, led research sprints and drafted the platform and integration strategy for the NHS App, NHS website and NHS login, then cascaded it to the digital channel teams.</p></div>'
             '</div></section>'
-            f'<section class="section" id="experience"><h2>Experience</h2><p class="sub">Product roles since December 2016, after 15 years in digital agencies.</p><div class="exp">{exp}</div>'
+            f'<section class="section" id="experience"><h2>Experience</h2><p class="sub">Product roles since January 2017, after 12 years in digital agencies.</p><div class="exp">{exp}</div>'
             f'<h3 style="margin:40px 0 16px">Training and qualifications</h3><ul class="chips">{certs}</ul></section>'
             '<section class="contact" id="contact"><p class="disp">I\'d love to chat about your role.</p><div class="btns">'
             f'<a class="btn blue" href="{CONTACT["linkedin"]}">Message me on LinkedIn</a>'
